@@ -6,6 +6,7 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 
 def load_tool(name):
@@ -23,9 +24,27 @@ def load_tool(name):
 site = load_tool("prepare-site")
 catalogue = load_tool("check-catalogue")
 tables = load_tool("confluence_tables")
+rfa = load_tool("rfa99_preview")
 
 
 class SiteTest(unittest.TestCase):
+    def test_rfa99_reading_copy_reverses_pages_without_changing_the_originals(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "originals"
+            (source / "Acrobat").mkdir(parents=True)
+            (source / "co.doc").write_bytes(b"word original")
+            (source / "Acrobat/co.PDF").write_bytes(b"pdf original")
+            staged = root / "staged"
+            (staged / "files").mkdir(parents=True)
+            with patch.object(rfa, "SOURCE", source), patch.object(rfa.subprocess, "check_output", return_value="Later\fFirst <example>\f"):
+                rfa.stage_document(staged, ("co", "Configuration", "co.doc"), root, acrobat=True)
+            page = (staged / "co.md").read_text(encoding="utf-8")
+            self.assertIn("## Page 1\n\n[View this page in the PDF](files/co.pdf#page=2)\n\n<pre>First &lt;example&gt;</pre>", page)
+            self.assertIn("## Page 2\n\n[View this page in the PDF](files/co.pdf#page=1)\n\n<pre>Later</pre>", page)
+            self.assertEqual((staged / "files/co.doc").read_bytes(), b"word original")
+            self.assertEqual((staged / "files/co.pdf").read_bytes(), b"pdf original")
+
     def test_attachment_links_preserve_parentheses_spaces_and_link_titles(self):
         url = "https://example.org/A%20%28v2%29.pdf"
         targets = {"DCSDCS/1/att2-": [("A (v2).pdf", url)]}

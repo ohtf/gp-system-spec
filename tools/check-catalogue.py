@@ -132,6 +132,11 @@ def check_rendered(config):
     base = config["site_url"]
     errors = check_rcgp(root, base)
     errors += check_spec(root, Path(config["docs_dir"]))
+    if (root / "rfa99").exists() or any(
+        item["location"].startswith("rfa99/")
+        for item in json.loads((root / "search.json").read_text(encoding="utf-8"))["items"]
+    ):
+        errors.append("Local RFA99 documents must not appear in the public build or search index.")
     manifest = json.loads(Path("nhs-futures/docs/.mirror-manifest.json").read_text(encoding="utf-8"))
     expected = {Path("nhs-snapshot/index.html"), Path("nhs-snapshot/archive-omissions/index.html")}
     for item in manifest.values():

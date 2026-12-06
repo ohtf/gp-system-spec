@@ -18,3 +18,5 @@ __pycache__/
 
 # Local-only private workspace
 /.private
+# Supplied RFA99 distribution: retain original files locally pending review.
+/RFA99/

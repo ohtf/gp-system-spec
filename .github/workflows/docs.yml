@@ -13,6 +13,7 @@ on:
       - 's/linkcheck'
       - 'tools/check-catalogue.py'
       - 'tools/prepare-site.py'
+      - 'tools/rfa99_preview.py'
       - 'tools/spec_site.py'
       - 'tools/extract_spec.py'
       - 'tools/confluence_tables.py'

@@ -3,6 +3,7 @@
 
 """Assemble one Zensical source tree without changing the captured files."""
 
+import argparse
 import json
 import re
 import shutil
@@ -16,6 +17,7 @@ from urllib.parse import quote, unquote
 from bs4 import BeautifulSoup
 
 from confluence_tables import ANCHOR_MARKER, NHS, restore_tables
+from rfa99_preview import PREVIEW, add_rfa99, write_preview_config
 from spec_site import stage_spec
 
 MIRROR = Path("nhs-futures/docs")
@@ -187,7 +189,7 @@ def capability_index(entries):
     return "\n\n".join(lines)
 
 
-def prepare():
+def prepare(with_rfa99=False):
     tracked = tracked_mirror_files()
     manifest = json.loads((MIRROR / ".mirror-manifest.json").read_text(encoding="utf-8"))
     pages = mirror_pages(tracked)
@@ -208,11 +210,14 @@ def prepare():
     table_count = 0
 
     # Build off to the side so a failed validation never leaves half a tree.
-    STAGE.parent.mkdir(exist_ok=True)
-    with TemporaryDirectory(dir=STAGE.parent, prefix="source-") as temp:
+    stage = PREVIEW / "source" if with_rfa99 else STAGE
+    stage.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=stage.parent, prefix="source-") as temp:
         staging = Path(temp) / "tree"
         shutil.copytree("docs", staging)
         stage_spec(staging)
+        if with_rfa99:
+            add_rfa99(staging)
         # Publish only these two historical files, not the whole source directory.
         rcgp = staging / "rcgp-1980"
         rcgp.mkdir()
@@ -252,11 +257,19 @@ def prepare():
             if match := re.match(r'\A---\n(?:(?!^---$).)*?^source_url: "(https?://[^"<>]+)"\n(?:(?!^---$).)*?^---\n', text, flags=re.M | re.S):
                 text = text[:match.end()] + f"\n[Original NHS source](<{match[1]}>)\n" + text[match.end():]
             target.write_text(text, encoding="utf-8")
-        if STAGE.exists():
-            shutil.rmtree(STAGE)
-        staging.rename(STAGE)
+        if stage.exists():
+            shutil.rmtree(stage)
+        staging.rename(stage)
+    if with_rfa99:
+        write_preview_config()
     print(f"Staged {len(manifest)} archive pages, restored {table_count} source tables and indexed {len(entries)} GP IT Futures capabilities.")
 
 
 if __name__ == "__main__":
-    prepare()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--with-rfa99", action="store_true", help="Stage the separate, local-only RFA99 preview")
+    args = parser.parse_args()
+    try:
+        prepare(args.with_rfa99)
+    except (OSError, ValueError, subprocess.SubprocessError) as exc:
+        parser.exit(1, f"Could not stage the site: {exc}\n")

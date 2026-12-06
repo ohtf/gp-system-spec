@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Browse the supplied RFA99 v1.2 files privately. Requires the docs environment,
+# LibreOffice, Poppler (pdftotext), and the original collection at RFA99/.
+# --check builds the private preview without serving it.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+if (( $# > 1 )) || [[ ${1:-} != '' && ${1:-} != --check ]]; then
+  printf 'Usage: s/rfa99-preview [--check]\n' >&2
+  exit 2
+fi
+for tool in libreoffice pdftotext zensical; do
+  if ! command -v "$tool" >/dev/null; then
+    printf 's/rfa99-preview: install %s before building the preview\n' "$tool" >&2
+    exit 1
+  fi
+done
+if ! git check-ignore -q -- RFA99/contents.doc || ! git check-ignore -q -- .private/rfa99-preview/mkdocs.yml; then
+  printf 's/rfa99-preview: the supplied originals and private build must be gitignored\n' >&2
+  exit 1
+fi
+python3 tools/prepare-site.py --with-rfa99
+config=.private/rfa99-preview/mkdocs.yml
+if [[ ${1:-} == --check ]]; then
+  exec zensical build --config-file "$config" --clean --strict
+fi
+exec zensical serve --config-file "$config" --dev-addr 127.0.0.1:8031 --open
