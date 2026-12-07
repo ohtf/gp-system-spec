@@ -76,4 +76,4 @@ Scope: every capability linked from the GP IT Futures matrix in the pinned July 
 - [x] R12.5 Inventory and checksum the 350 supplied RFA99 v1.2 files. The [preservation record](../rfa99-notes.md) distinguishes the core specification from the bundled references and records the source and copyright notices.
 - [x] R12.6 Add RFA99 to the historical sources catalogue. Verify the 14 searchable reading copies, PDF page links and original downloads in the separate local preview.
 - [~] R12.7 Review redistribution and sensitive content for RFA99. Seven Acrobat PDFs passed review. Keep parts MI and PP, the Word files, and the bundled references offline pending separate review; see the [rights record](../LICENCE.md#rfa99-v12).
-- [~] R12.8 Publish the seven reviewed RFA99 core PDFs and their reading copies. Verify live links, source checksums and exclusions after deployment.
+- [x] R12.8 Publish [seven reviewed RFA99 core PDFs and their reading copies](https://ohtf.github.io/gp-system-spec/rfa99/v1.2/). Verified all seven downloads against the originals, all 49 pages in site search, and that the excluded parts and Word files are not served.
