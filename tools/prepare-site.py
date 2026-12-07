@@ -17,7 +17,7 @@ from urllib.parse import quote, unquote
 from bs4 import BeautifulSoup
 
 from confluence_tables import ANCHOR_MARKER, NHS, restore_tables
-from rfa99_preview import PREVIEW, add_rfa99, write_preview_config
+from rfa99_preview import PREVIEW, add_public_rfa99, add_rfa99, write_preview_config
 from spec_site import stage_spec
 
 MIRROR = Path("nhs-futures/docs")
@@ -218,6 +218,8 @@ def prepare(with_rfa99=False):
         stage_spec(staging)
         if with_rfa99:
             add_rfa99(staging)
+        else:
+            add_public_rfa99(staging)
         # Publish only these two historical files, not the whole source directory.
         rcgp = staging / "rcgp-1980"
         rcgp.mkdir()

@@ -18,4 +18,4 @@ The preview includes the nine specification parts, contents, introduction, annex
 
 ## Publication
 
-RFA99 is a separate historical collection, not part of the July GP IT Futures implementation reference. The public build includes the catalogue entry only. The [rights record](LICENCE.md#rfa99-v12) explains why the source and derived files are still local. Review clearance and sensitive material per file before publishing any originals or transcriptions.
+RFA99 is a separate historical collection, not part of the July GP IT Futures implementation reference. The [public collection](https://ohtf.github.io/gp-system-spec/rfa99/v1.2/) includes seven reviewed Acrobat PDFs and searchable reading copies. Git tracks just those seven byte-identical PDFs in `rfa99-public/`; the site rebuilds the reading copies from them with Poppler. The staging code checks each PDF against the recorded SHA-256 of the supplied copy. The full original tree remains untouched and gitignored. See the [rights record](LICENCE.md#rfa99-v12) for exclusions and review requirements.

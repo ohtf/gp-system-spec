@@ -21,7 +21,7 @@ Each collection retains its own publisher, jurisdiction, dates and status. Use t
 | Collection | Coverage |
 | --- | --- |
 | [NHS England GP IT Futures and DSIC](nhs-futures/README.md) | The main collection: functional capabilities, standards and procurement material. Open **GP IT Futures capabilities** on the site for descriptions and acceptance criteria. |
-| [RFA99 v1.2](rfa99-notes.md) | NHS Information Authority accreditation specification. The historical catalogue records the supplied edition; original files and reading copies are available in the local preview. |
+| [RFA99 v1.2](rfa99-notes.md) | NHS Information Authority accreditation specification. Seven parts are available on the site; the full core set is available in the local preview. |
 | [Ireland](ireland/README.md) | *General Practice Software Management Systems: Requirements for Certification 2022*, version 1.5, issued in January 2025. For comparison with England. |
 | [RCGP, 1980](rcgp-1980/README.md) | *Computers in Primary Care*, including desirable attributes of a GP record system. Historical UK professional report. |
 
@@ -29,7 +29,7 @@ See [the snapshot register](snapshots.md) for what each capture contains and how
 
 ## Local preview
 
-With Python 3.13 and Bash, run from the repository root:
+With Python 3.13, Bash and Poppler (`pdftotext`, in `poppler-utils` on Debian/Ubuntu or `poppler` on macOS), run from the repository root:
 
 ```sh
 python3 -m venv .venv

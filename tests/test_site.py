@@ -28,6 +28,25 @@ rfa = load_tool("rfa99_preview")
 
 
 class SiteTest(unittest.TestCase):
+    def test_public_rfa99_ignores_unreviewed_files_and_rejects_changed_bytes(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            source = root / "originals"
+            source.mkdir()
+            pdf = source / "co.pdf"
+            pdf.write_bytes(b"reviewed pdf")
+            (source / "pp.pdf").write_bytes(b"not for publication")
+            with patch.object(rfa, "PUBLIC_SOURCE", source), patch.object(rfa, "PUBLIC_PDFS", {"co": (1, rfa.sha256(pdf))}), \
+                 patch.object(rfa, "reading_pages", return_value=[(1, "Reviewed public text")]):
+                staged = root / "staged"
+                rfa.add_public_rfa99(staged)
+                collection = staged / rfa.COLLECTION
+                self.assertEqual({p.name for p in collection.rglob("*") if p.is_file()}, {"co.md", "index.md", "co.pdf"})
+                self.assertIn("Reviewed public text", (collection / "co.md").read_text())
+                pdf.write_bytes(b"different pdf")
+                with self.assertRaisesRegex(ValueError, "does not match the reviewed original"):
+                    rfa.add_public_rfa99(root / "rejected")
+
     def test_rfa99_reading_copy_reverses_pages_without_changing_the_originals(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)

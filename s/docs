@@ -14,6 +14,10 @@ if ! command -v zensical >/dev/null 2>&1; then
   printf '%s\n' 'Install Zensical with: python3 -m pip install -r requirements.txt' >&2
   exit 1
 fi
+if ! command -v pdftotext >/dev/null 2>&1; then
+  printf '%s\n' 'Install Poppler: sudo apt-get install poppler-utils (Debian/Ubuntu) or brew install poppler (macOS)' >&2
+  exit 1
+fi
 
 addr=
 args=()

@@ -8,9 +8,7 @@ These sources trace the development of GP system requirements. RFA99 was an accr
 
 The supplied distribution covers practice and system configuration, confidentiality and security, data standards, messaging, prescribing and PRODIGY, patient records, reporting and MIQUEST, supplier support and training, and a strategic statement. It also includes accreditation annexes, a glossary, implementation guidance and bundled references. See the [NHS England developer library](https://digital.nhs.uk/developer/api-catalogue/nhais-gp-links/nhais-developer-document-library) for related historical GP/HA messaging specifications.
 
-The supplied files are preserved offline. This is a catalogue entry, not a current compliance specification. The earlier edition and public redistribution of the supplied files have not been verified.
-
-<!-- local rfa99 preview -->
+- [Browse RFA99 v1.2](rfa99/v1.2/index.md): seven core parts with searchable reading copies and original PDFs. The remaining supplied files stay offline. This is not current compliance guidance. <!-- local rfa99 preview -->
 
 ## Royal College of General Practitioners, 1980
 
